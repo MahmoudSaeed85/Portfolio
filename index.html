@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --bg-dark: #07070a;
+            --card-bg: rgba(20, 20, 25, 0.4);
+            --accent-green: #00e676;
+            --accent-purple: #b537f2;
+            --text-main: #f0f0f0;
+            --text-muted: #999;
+            --font-main: 'Poppins', sans-serif;
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            /* خلفية شبكية متحركة تدي طابع هندسي رايق */
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+            animation: backgroundMove 20s linear infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 40px 40px;
+            }
+        }
+
+        /* --- LOADER --- */
+        #qa-loader {
+            position: fixed;
+            inset: 0;
+            background: #050508;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--accent-green);
+            animation: pulse 1.5s infinite;
+            text-shadow: 0 0 20px rgba(0, 230, 118, 0.4);
+        }
+
+        /* --- NAVBAR (Clean & No Background) --- */
+        nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 40px 8%;
+            background: transparent;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-purple);
+            text-shadow: 0 0 15px rgba(181, 55, 242, 0.6);
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 40px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-green);
+            transition: var(--transition-smooth);
+            box-shadow: 0 0 10px var(--accent-green);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-green);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-box {
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-img-box {
+            position: relative;
+            width: 380px;
+            height: 380px;
+        }
+
+        .hero-img-box::before,
+        .hero-img-box::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
+
+        .hero-img-box::before {
+            inset: -15px;
+            border-top-color: var(--accent-green);
+            border-bottom-color: var(--accent-green);
+            animation: spin 10s linear infinite;
+        }
+
+        .hero-img-box::after {
+            inset: -30px;
+            border-left-color: var(--accent-purple);
+            border-right-color: var(--accent-purple);
+            animation: spinReverse 15s linear infinite;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 40px rgba(181, 55, 242, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+            padding: 15px 35px;
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 230, 118, 0.1);
+        }
+
+        .btn-download:hover {
+            background: var(--accent-green);
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 230, 118, 0.6);
+            transform: translateY(-5px);
+        }
+
+        /* --- SECTIONS & CARDS --- */
+        section {
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: var(--accent-green);
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: skewX(-25deg);
+            transition: 0.7s;
+        }
+
+        .glass-card:hover::before {
+            left: 150%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(181, 55, 242, 0.5);
+            box-shadow: 0 15px 40px rgba(181, 55, 242, 0.15);
+        }
+
+        .usp-text {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff, var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.4;
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px 15px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-box i {
+            font-size: 3rem;
+            color: var(--accent-purple);
+            margin-bottom: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .skill-box span {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: var(--transition-smooth);
+        }
+
+        .skill-box:hover {
+            transform: translateY(-10px);
+            background: rgba(0, 230, 118, 0.05);
+            border-color: var(--accent-green);
+            box-shadow: 0 15px 30px rgba(0, 230, 118, 0.15);
+        }
+
+        .skill-box:hover i {
+            color: var(--accent-green);
+            transform: scale(1.2) rotateY(180deg);
+        }
+
+        .skill-box:hover span {
+            color: var(--accent-green);
+        }
+
+        /* --- EDUCATION & DEPI --- */
+        .edu-flex {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .edu-card {
+            flex: 1;
+            min-width: 320px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 35px;
+        }
+
+        .edu-card img {
+            width: 80px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .edu-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 6px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            border-radius: 30px;
+        }
+
+        /* --- PROJECTS --- */
+        .project-card {
+            border-left: 5px solid var(--accent-green);
+        }
+
+        .tech-tags span {
+            background: rgba(181, 55, 242, 0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-purple);
+            margin-right: 12px;
+            border: 1px solid rgba(181, 55, 242, 0.2);
+            display: inline-block;
+            margin-bottom: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover .tech-tags span {
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--accent-green);
+            border-color: rgba(0, 230, 118, 0.3);
+        }
+
+        /* --- CONTACT --- */
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+        }
+
+        .social-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn i {
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent-green);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        .social-btn:hover {
+            color: #000;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 25px var(--accent-green);
+            transform: translateY(-8px);
+        }
+
+        .social-btn:hover::before {
+            transform: scale(1);
+        }
+
+        /* --- ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spinReverse {
+            100% {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+                margin-top: 100px;
+            }
+
+            .hero-img-box {
+                width: 280px;
+                height: 280px;
+                margin: 0 auto 40px;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            nav {
+                padding: 20px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="qa-loader">
+        <div class="loader-text">&lt; RUNNING TESTS... /&gt;</div>
+    </div>
+
+    <nav>
+        <div class="logo">QA<span>.</span>Portfolio</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Background</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-text reveal">
+                <h1 class="hero-title">Hi, I'm <br><span class="gradient-text">Mahmoud Saeed</span></h1>
+                <div class="typing-box">
+                    > <span id="typing-text"></span><span style="animation: pulse 1s infinite;">|</span>
+                </div>
+                <p style="color: var(--text-muted); max-width: 550px; line-height: 1.8; font-size: 1.1rem;">
+                    Dedicated Software Quality Assurance Engineer. Hunting bugs, writing rigorous test cases, and
+                    ensuring seamless user experiences before they hit production.
+                </p>
+                <a href="./assets/Mahmoud-Mohamed-FlowCV-Resume-20260201 .pdf" class="btn-download" target="_blank"
+                    download>
+                    <i class="fas fa-file-download"></i> Download CV
+                </a>
+            </div>
+            <div class="hero-img-box reveal" style="transition-delay: 0.2s;">
+                <img src="./assets/Profile.jpeg" alt="Profile" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title reveal">About <span>Me</span></h2>
+        <div class="glass-card reveal" style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <h3 class="usp-text">
+                "I don't just find bugs; I engineer confidence and reliability."
+            </h3>
+            <p style="color: var(--text-muted); line-height: 1.9; font-size: 1.1rem; margin-bottom: 25px;">
+                As a 4th-year Engineering student at <strong>El Shorouk Academy</strong>, I have cultivated a strong
+                analytical mindset and a deep understanding of complex system architectures. My engineering background
+                equips me to look beyond the surface, allowing me to understand how systems operate under the hood and
+                foresee potential failures before they occur.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.9; font-size: 1.1rem;">
+                Currently, I am expanding my technical boundaries through the <strong>Digital Egypt Pioneers Initiative
+                    (DEPI)</strong> in the Software Testing track. Here, I bridge the gap between engineering theory and
+                practical QA methodologies. I specialize in designing rigorous test cases, manual testing, and bug
+                tracking to ensure every software product I touch is secure, efficient, and user-centric.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title reveal">Technical <span>Skills</span></h2>
+        <div class="skills-grid reveal">
+            <div class="skill-box">
+                <i class="fas fa-check-double"></i>
+                <span>Manual Testing</span>
+            </div>
+            <div class="skill-box" style="transition-delay: 0.1s;">
+                <i class="fas fa-robot"></i>
+                <span>Automation (Selenium)</span>
+            </div>
+            <div class="skill-box" style="transition-delay: 0.2s;">
+                <i class="fas fa-server"></i>
+                <span>API Testing (Postman)</span>
+            </div>
+            <div class="skill-box" style="transition-delay: 0.3s;">
+                <i class="fas fa-bug"></i>
+                <span>Bug Tracking (Jira)</span>
+            </div>
+            <div class="skill-box" style="transition-delay: 0.4s;">
+                <i class="fas fa-database"></i>
+                <span>SQL & DB Testing</span>
+            </div>
+            <div class="skill-box" style="transition-delay: 0.5s;">
+                <i class="fas fa-sync-alt"></i>
+                <span>Agile / Scrum</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title reveal">My <span>Background</span></h2>
+        <div class="edu-flex">
+            <div class="glass-card edu-card reveal">
+                <img src="./assets/logo.jpeg" alt="Academy Logo">
+                <div>
+                    <h3 style="font-size: 1.4rem; font-weight: 600;">El Shorouk Academy</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 8px;">B.Sc. in Engineering - 4th
+                        Year</p>
+                </div>
+            </div>
+
+            <div class="glass-card edu-card reveal" style="transition-delay: 0.2s;">
+                <img src="./assets/depi.jpeg" alt="DEPI Logo">
+                <div>
+                    <h3 style="font-size: 1.4rem; font-weight: 600;">DEPI Initiative</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 8px;">Software Testing Track
+                        Trainee</p>
+                    <span class="edu-badge"><i class="fas fa-star"></i> QA Specialization</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title reveal">Featured <span>Project</span></h2>
+        <div class="glass-card project-card reveal">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
+                <div>
+                    <h3 style="font-size: 2rem; margin-bottom: 15px; font-weight: 800;">Online Food Ordering System</h3>
+                    <p
+                        style="color: var(--text-muted); max-width: 750px; margin-bottom: 25px; line-height: 1.8; font-size: 1.05rem;">
+                        Acted as the primary Software Tester for a comprehensive food delivery platform. Responsible for
+                        ensuring functional integrity from user registration to the final checkout process.
+                    </p>
+                    <div class="tech-tags">
+                        <span>Manual Testing</span>
+                        <span>Test Case Design</span>
+                        <span>Bug Reporting</span>
+                        <span>UI/UX Testing</span>
+                    </div>
+                </div>
+                <i class="fas fa-shield-alt"
+                    style="font-size: 4rem; color: var(--accent-purple); opacity: 0.3; margin-top: 10px;"></i>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.05); margin: 30px 0;">
+
+            <h4 style="color: var(--accent-green); margin-bottom: 15px; font-size: 1.2rem;">Key Responsibilities:</h4>
+            <ul style="color: var(--text-muted); margin-left: 20px; line-height: 1.9; font-size: 1.05rem;">
+                <li>Designed and executed over 50+ test cases covering edge cases and happy paths.</li>
+                <li>Identified critical payment gateway bugs and documented them with clear replication steps.</li>
+                <li>Collaborated with developers to verify bug fixes and perform regression testing.</li>
+            </ul>
+
+            <div style="margin-top: 35px;">
+                <a href="https://github.com/ahmedtamer793/Online-Food-Ordering-System" class="btn-download"
+                    target="_blank">
+                    <i class="fab fa-github"></i> View Project
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="text-align: center; padding-bottom: 80px;">
+        <h2 class="section-title reveal">Let's <span>Connect</span></h2>
+        <p class="reveal" style="color: var(--text-muted); margin-bottom: 50px; font-size: 1.1rem;">Ready to ensure
+            quality for your next big project?</p>
+        <div class="contact-grid reveal">
+            <a href="mailto:his-odasaeed71@gmail.com" class="social-btn" target="_blank"><i
+                    class="fas fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/mahmoudsaeed1/" class="social-btn" target="_blank"><i
+                    class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/MahmoudSaeed85" class="social-btn" target="_blank"><i
+                    class="fab fa-github"></i></a>
+        </div>
+    </section>
+
+    <script>
+        // Loader Logic
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('qa-loader');
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 1200);
+        });
+
+        // Typing Effect
+        const phrases = ["Software Tester.", "Bug Hunter.", "QA Trainee @ DEPI."];
+        let i = 0, j = 0, isDeleting = false;
+        function typeEffect() {
+            const current = phrases[i];
+            const textElement = document.getElementById('typing-text');
+
+            if (isDeleting) {
+                textElement.textContent = current.substring(0, j - 1);
+                j--;
+            } else {
+                textElement.textContent = current.substring(0, j + 1);
+                j++;
+            }
+
+            if (!isDeleting && j === current.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 1500);
+            } else if (isDeleting && j === 0) {
+                isDeleting = false;
+                i = (i + 1) % phrases.length;
+                setTimeout(typeEffect, 500);
+            } else {
+                setTimeout(typeEffect, isDeleting ? 50 : 100);
+            }
+        }
+        setTimeout(typeEffect, 1300);
+
+        // Scroll Reveal Logic (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
